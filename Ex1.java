@@ -21,7 +21,7 @@ class Ex1{
 		}
 		System.out.println(count);
 		count=0;
-		StringTokenizer st=new StringTokenizer(s," ");
+		StringTokenizer st=new StringTokenizer(s,"ITI");
 		while(st.hasMoreTokens()){
 			System.out.println(st.nextToken());
 		}		
