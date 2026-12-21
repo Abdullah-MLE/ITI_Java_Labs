@@ -25,6 +25,11 @@ class Ex1{
 		StringTokenizer st=new StringTokenizer(s2,"$");
 		while(st.hasMoreTokens()){
 			System.out.println(st.nextToken());
-		}		
+		}
+        String s3="192.168.1.1";
+        String arr4[]=s3.split("\\.");
+        for(int i=0;i<arr4.length;i++){
+            System.out.print(arr4[i]+" ");
+        }
 	}
 }
