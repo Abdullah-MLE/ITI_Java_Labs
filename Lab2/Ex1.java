@@ -1,4 +1,4 @@
-package ITI_Java_Labs;
+package ITI_Java_Labs.Lab2;
 import java.util.StringTokenizer;
 class Ex1{
 

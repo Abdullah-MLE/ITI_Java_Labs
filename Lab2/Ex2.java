@@ -1,4 +1,4 @@
-package ITI_Java_Labs;
+package ITI_Java_Labs.Lab2;
 import java.util.Scanner;
 import java.util.function.Function;
 import java.lang.Math;
@@ -47,5 +47,6 @@ class Ex2{
 
 		String res=quadratic.apply(arr2);
 		System.out.println(res);
+		sc.close();
 	}
 }
