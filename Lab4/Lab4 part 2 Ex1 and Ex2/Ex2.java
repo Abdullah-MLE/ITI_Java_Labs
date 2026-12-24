@@ -12,5 +12,13 @@ class Ex2 {
         }else{
             System.out.println("String doesn't Contains only alphabetical letters");
         }
+        String str2="Jarjorrr1";
+        boolean res=str2.chars().allMatch(Character::isLetter);
+        if(res){
+            System.out.println("String Contains only alphabetical letters");
+        }else{
+            System.out.println("String doesn't Contains only alphabetical letters");
+        }
+        
     }    
 }
