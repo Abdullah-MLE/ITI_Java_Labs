@@ -1,0 +1,9 @@
+# Eclipse workspace
+.metadata/
+
+# Compiled Java files
+bin/
+*.class
+
+# Eclipse temporary files
+*.log
