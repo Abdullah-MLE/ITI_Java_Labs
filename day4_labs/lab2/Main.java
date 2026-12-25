@@ -3,7 +3,7 @@ interface StringCheck {
     boolean check(String s1, String s2);
 }
 interface StringOrAlpha {
-    boolean onlyAlpha(String s1);
+    boolean hasOnlyAlphapete(String s1);
 }
 
 public class Main {
@@ -28,8 +28,8 @@ public class Main {
             return true;
         };
 
-        System.out.println(stChecker.onlyAlpha("Soliman"));
-        System.out.println(stChecker.onlyAlpha("Soli15man"));
+        System.out.println(stChecker.hasOnlyAlphapete("Soliman"));
+        System.out.println(stChecker.hasOnlyAlphapete("Soli15man"));
 
     }
 

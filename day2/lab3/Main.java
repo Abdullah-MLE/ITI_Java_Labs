@@ -18,6 +18,8 @@ public class Main {
                 }
             }
             System.out.println(count);
+            
+            
             //using StringTokenizer
             StringTokenizer tokenizer = new StringTokenizer(sentence, word);
             while (tokenizer.hasMoreTokens()){
