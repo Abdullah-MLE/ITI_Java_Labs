@@ -38,3 +38,12 @@ public class Main {
     Main.drawShapes(Shape);
   }
 }
+
+// ### Additional Task: Search about Why can a Shape hold its subclasses but List<Shape> cannot?
+/*
+The reason Shape accepts subclasses is basic polymorphism: a Circle is a Shape. We are talking about
+a single object. However, List<Shape> rejects List<Circle> because Java generics are invariant—we
+are talking about a container. A list of circles is not the same thing as a list of shapes. If Java
+allowed it, you could use the List<Shape> reference to add a Square into what is actually a
+List<Circle>, which would break type safety. So, Java blocks it at compile time.
+ */
