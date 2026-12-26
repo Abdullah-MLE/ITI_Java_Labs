@@ -5,14 +5,20 @@ class Main{
 		String str = "ITI develops people and ITI house of developers and ITI for people";
 		int count = 0;
 		// method1
-		String[] occ = str.split(" ");
+		// String[] occ = str.split(" ");
+		// for(String word : occ){
+		// 	if(word.equals("ITI")){
+		// 		count++;
+		// 		//System.out.println(word);
+		// 	}
+		// }
+		// System.out.println(count);
+
+		String[] occ = str.split("ITI ");
+		System.out.println(occ.length);
 		for(String word : occ){
-			if(word.equals("ITI")){
-				count++;
-				//System.out.println(word);
-			}
+			System.out.println(word);
 		}
-		System.out.println(count);
 		
 		// method2
 		count = 0;

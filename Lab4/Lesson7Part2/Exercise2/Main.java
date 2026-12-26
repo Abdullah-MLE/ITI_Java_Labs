@@ -1,13 +1,9 @@
 import java.util.function.Function;
+import java.util.regex.Pattern;
 
 class Main {
     public static void main(String args[]){
-        Function<String, Boolean> containsOnlyLetters = (str) ->{
-            for(int i = 0; i < str.length(); i++){
-                if(!Character.isLetter(str.charAt(i))) {return false;}
-            }
-            return true;
-        };
+        Function<String, Boolean> containsOnlyLetters = (str) -> Pattern.matches("[a-zA-Z]+", str);
 
         System.out.println(containsOnlyLetters.apply("Hello"));
         System.out.println(containsOnlyLetters.apply("Hello123"));
