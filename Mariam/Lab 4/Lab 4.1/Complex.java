@@ -38,7 +38,7 @@ public class Complex <T extends Number>{
      }
 
 
-         Complex <Double>divComplex(Complex<T>  c){
+    Complex <Double>divComplex(Complex<T>  c){
             if(c.real.doubleValue()==0 || c.img.doubleValue()==0){
                 return new Complex<Double>(0.0,0.0);
             }

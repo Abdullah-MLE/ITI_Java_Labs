@@ -4,8 +4,8 @@ public class Temperature{
 
 public double [] getQuadratic(double a,double b,double c){
 	double upperPart=Math.pow(b,2)-(4*a*c);
-	if(upperPart<0){
-	return new double []{1,2};
+	if(upperPart<0 || a==0){
+	return new double []{0,0};
 	}
 double result1=(-b+Math.sqrt(upperPart))/(2*a);
 double result2=(-b-Math.sqrt(upperPart))/(2*a);

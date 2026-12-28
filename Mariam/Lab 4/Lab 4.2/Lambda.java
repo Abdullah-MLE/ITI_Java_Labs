@@ -14,6 +14,8 @@ public class Lambda {
     public boolean allIsLetterFun(String s){
          return s.chars().allMatch(Character::isLetter);
     }
+
+    
     public static void  main(String args[]){
       Lambda l=new Lambda();
      System.out.println( l.betterString("Hello", "Hi", (s1,s2)->s1.length()>s2.length()));
