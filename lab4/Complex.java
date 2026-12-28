@@ -6,11 +6,11 @@ public class Complex <T extends Number>{
      real = r;
 img = i;
     }
-        Complex<Integer> addition(Complex<?extends Number> c){
-                int r = this.real.intValue()+c.real.intValue();
-                int i = this.img.intValue()+c.img.intValue();
-             return new Complex<>(r,i);
-    }
+   //      Complex<T> addition(Complex<?extends Number> c){
+   //              int r = this.real.intValue()+c.real.intValue();
+   //              int i = this.img.intValue()+c.img.intValue();
+   //           return new Complex<T>(r,i);
+   //  }
        Complex<Integer> subtraction(Complex<?extends Number> c){
                 int r = this.real.intValue()-c.real.intValue();
                 int i = this.img.intValue()-c.img.intValue();
@@ -20,6 +20,9 @@ img = i;
                 int r = this.real.intValue()*c.real.intValue();
                 int i = this.img.intValue()*c.img.intValue();
              return new Complex<>(r,i);
+    }
+    <R extends Number> Complex<R> addition(Complex<? extends Number> c){
+         return Complex<>(this.real+c.real,this.img+c.img);
     }
     
 }
