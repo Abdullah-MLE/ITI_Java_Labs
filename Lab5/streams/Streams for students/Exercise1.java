@@ -32,13 +32,13 @@
 //     //  .toList();
 
 
-//     Map<String, City> res = countries.stream()
-//     .collect(Collectors.toMap(
-//         Country::getName,
-//         country -> country.getCities()
-//             .stream().max(Comparator.comparingInt(City::getPopulation)).orElse(null)
-//     ));
+// //     Map<String, City> res = countries.stream()
+// //     .collect(Collectors.toMap(
+// //         Country::getName,
+// //         country -> country.getCities()
+// //             .stream().max(Comparator.comparingInt(City::getPopulation)).orElse(null)
+// //     ));
 
-//     res.forEach((country, city) -> System.out.println(country + ": " + city.getName()+ ": " + city.getName()));
-//    }
+// //     res.forEach((country, city) -> System.out.println(country + ": " + city.getName()+ ": " + city.getName()));
+// //    }
 // }
