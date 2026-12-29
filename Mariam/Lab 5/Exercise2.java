@@ -26,7 +26,7 @@ public class Exercise2 {
 Map<String,City> higestPopMap=new HashMap<>();
 
    
-       higestPopMap=contientents.stream() .collect(Collectors.toMap((cont)->cont,
+       higestPopMap=contientents.stream().collect(Collectors.toMap((cont)->cont,
 ( cont)->
  countryDao.findCountriesByContinent(cont).stream()
  .filter(Objects::nonNull)

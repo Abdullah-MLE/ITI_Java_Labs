@@ -25,11 +25,16 @@ public class Exercise5 {
         CityDao cityDao = InMemoryWorldDao.getInstance();
        //write your answer here 
        List <Country> countries=countryDao.findAllCountries();
-        City mostCapital=countries.stream()
+        Optional <City> mostCapital=countries.stream()
        .map((count)->cityDao.findCityById(count.getCapital()))
        .filter(Objects::nonNull)
-       .max(Comparator.comparing(City::getPopulation)).get();
-       System.out.println(mostCapital);
+       .max(Comparator.comparing(City::getPopulation));
+       
+       if(mostCapital.isPresent()){
+       System.out.println(mostCapital.get());
+
+       }
+    //    System.out.println(mostCapital);
 
 
        /////////////////////////////////////////////////////
