@@ -1,9 +1,11 @@
 package lambda;
 
+import java.util.function.BiPredicate;
+
 public class Main {
-	public static String betterString(String s1, String s2, IStringUtils checker) {
+	public static String betterString(String s1, String s2, BiPredicate<String,String> t) {
 		
-		return checker.test(s1, s2) ? s1: s2;
+		return t.test(s1, s2) ? s1: s2;
 	}
 	public static boolean isLetterOnly(String str){
 		
