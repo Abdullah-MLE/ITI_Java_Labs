@@ -1,0 +1,33 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "BallApplication",
+            "request": "launch",
+            "mainClass": "BallApplication",
+            "projectName": "Lab7_7da0e683",
+            "vmArgs": "-Dsun.java2d.opengl=true"
+        },
+        {
+            "type": "java",
+            "name": "Marquee",
+            "request": "launch",
+            "mainClass": "Marquee",
+            "projectName": "Lab7_7da0e683"
+        },
+        {
+            "type": "java",
+            "name": "Window",
+            "request": "launch",
+            "mainClass": "Window",
+            "projectName": "Lab7_7da0e683"
+        }
+    ]
+}
