@@ -11,10 +11,15 @@ public class DateTimeApp extends JFrame {
   JLabel timeLabel = new JLabel();
 
   public DateTimeApp() {
+    this.setTitle("Date and Time App");
+    this.setSize(500, 400);
+    this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    this.setVisible(true);
+
     this.add(timeLabel);
     timeLabel.setText(date.toString());
     timeLabel.setHorizontalAlignment(JLabel.CENTER);
-    this.setTitle("Date and Time App");
+
     th = new Thread(new TimeUpdater());
     th.start();
   }

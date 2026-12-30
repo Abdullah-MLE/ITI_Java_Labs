@@ -1,42 +1,43 @@
 import javax.swing.*;
-
+/**
+ * Text Banner App
+ */
 public class TextBannerApp extends JFrame {
 
-  JLabel label = new JLabel("Basel The Flavio");
+  JLabel label = new JLabel();
   Thread th;
   int x = 0;
 
   public TextBannerApp() {
     this.setTitle("Text Banner Application");
-    this.setBounds(100, 100, 500, 300);
+    this.setSize(500, 400);
     this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    this.setVisible(true);
     this.setLayout(null);
 
-    label.setBounds(x, 100, 250, 30);
     this.add(label);
+    label.setText("Basel The Flavio");
+    label.setBounds(x, 100, 250, 30);
 
     th = new Thread(new TextBanner());
     th.start();
   }
 
   class TextBanner implements Runnable {
-
     @Override
     public void run() {
       while (true) {
-        x += 2;
-
+        x++;
         SwingUtilities.invokeLater(() -> {
           label.setLocation(x, 100);
         });
-
         if (x > 500) {
           x = -label.getWidth();
         }
-
         try {
-          Thread.sleep(20);
+          Thread.sleep(10);
         } catch (InterruptedException e) {
+          System.out.println("Interrupt happend");
           Thread.currentThread().interrupt();
           break;
         }

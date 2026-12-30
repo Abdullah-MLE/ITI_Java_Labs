@@ -1,80 +1,76 @@
-
 import javax.swing.*;
-import java.awt.*;
+import java.awt.Image;
 
 public class AnimationBallApp extends JFrame {
 
-  BallPanel ballPanel = new BallPanel();
+  ImageIcon originalImage = new ImageIcon("Images/Ball.png");
+  Image scaledImage = originalImage.getImage().getScaledInstance(
+      40,
+      40,
+      Image.SCALE_SMOOTH);
+
+  ImageIcon ballImage = new ImageIcon(scaledImage);
+
+  JLabel ball = new JLabel(ballImage);
+
+  int x = 0;
+  int y = 0;
+
+  int dx = 2;
+  int dy = 2;
+
+  Thread th;
 
   public AnimationBallApp() {
     this.setTitle("Animation Ball Application");
+    this.setSize(500, 400);
     this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    this.setLayout(null);
 
-    this.add(ballPanel);
+    ball.setBounds(x, y, 40, 40);
+    this.add(ball);
 
-    this.pack();
-    this.setLocationRelativeTo(null);
     this.setVisible(true);
 
-    ballPanel.start();
+    th = new Thread(new BallAnimation());
+    th.start();
   }
 
-  class BallPanel extends JPanel implements Runnable {
-
-    int x = 100;
-    int y = 100;
-
-    int dx = 4;
-    int dy = 3;
-
-    final int BALL_SIZE = 30;
-    final int WIDTH = 500;
-    final int HEIGHT = 400;
-
-    Thread th;
-
-    public BallPanel() {
-      this.setPreferredSize(new Dimension(WIDTH, HEIGHT));
-      this.setBackground(Color.WHITE);
-    }
-
-    public void start() {
-      th = new Thread(this);
-      th.start();
-    }
-
+  class BallAnimation implements Runnable {
     @Override
     public void run() {
       while (true) {
         x += dx;
         y += dy;
 
-        if (x <= 0 || x >= WIDTH - BALL_SIZE) {
+        int maxX = getContentPane().getWidth() - ball.getWidth();
+        int maxY = getContentPane().getHeight() - ball.getHeight();
+
+        if (x <= 0 || x >= maxX) {
           dx = -dx;
         }
 
-        if (y <= 0 || y >= HEIGHT - BALL_SIZE) {
+        if (y <= 0 || y >= maxY) {
           dy = -dy;
         }
 
-        repaint();
+        x = Math.max(0, Math.min(x, maxX));
+        y = Math.max(0, Math.min(y, maxY));
+
+        int currentX = x;
+        int currentY = y;
+
+        SwingUtilities.invokeLater(() -> {
+          ball.setLocation(currentX, currentY);
+        });
 
         try {
-          Thread.sleep(30);
+          Thread.sleep(10);
         } catch (InterruptedException e) {
           Thread.currentThread().interrupt();
           break;
         }
       }
     }
-
-    @Override
-    protected void paintComponent(Graphics g) {
-      super.paintComponent(g);
-
-      g.setColor(Color.YELLOW);
-      g.fillOval(x, y, BALL_SIZE, BALL_SIZE);
-    }
   }
-
 }

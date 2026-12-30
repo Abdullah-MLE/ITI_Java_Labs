@@ -1,7 +1,5 @@
-import javax.swing.SwingUtilities;
-
 public class Main {
-        public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new AnimationBallApp());
+    public static void main(String[] args) {
+        new AnimationBallApp();
     }
 }
