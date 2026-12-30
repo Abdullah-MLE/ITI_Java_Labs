@@ -1,5 +1,6 @@
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.TreeSet;
 
 // another sol adding the letter only when a word containing it is added
@@ -10,7 +11,7 @@ public class dictionary
 
     public dictionary()
     {
-        dict = new HashMap<>();
+        dict = new TreeMap<>();
     }
 
     public void addWord(String word)

@@ -32,9 +32,16 @@ public class Main {
         // --------------------------------------------
 
         dictionary d = new dictionary();
+        d.addWord("zebra");
         d.addWord("Maria");
-        d.addWord("olive");
-        d.printWordsOfLetter('M');
+        d.addWord("boot");
+        d.addWord("cat");
+        d.addWord("apple");
+        d.addWord("aaple");
+
+
+
+        //d.printWordsOfLetter('M');
         d.printDictionary();
 
 
