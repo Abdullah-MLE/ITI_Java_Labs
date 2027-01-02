@@ -1,0 +1,12 @@
+USE LibrarySystem;
+    -- ALTER TABLE users AUTO_INCREMENT = 1;
+    -- DELETE FROM users;
+-- SELECT * FROM items;
+-- SELECT
+--     i.item_id,
+--     i.title,
+--     it.type_name,
+--     i.total_copies
+-- FROM items i
+-- JOIN item_types it ON i.type_id = it.type_id
+-- ORDER BY it.type_name, i.title;
